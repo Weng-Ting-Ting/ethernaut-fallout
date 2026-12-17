@@ -110,15 +110,25 @@ Fal1out() 上方的註解標示為 /* constructor */，但比對名稱後可以�
 
 綜合以上，只要由自己的地址呼叫 Fal1out()，msg.sender 就會被寫入 owner，達成本關目標。
 
-解題方法
-呼叫 Fal1out()，把自己設成 owner（不需要附 ETH）：
-js
-await contract.Fal1out()
-確認 owner 已經是自己：
-js
-(await contract.owner()) === player
-// true
-（選擇性）把合約裡的 ETH 領走：
-js
-await contract.collectAllocations()
-回到關卡頁面按 Submit instance，完成本關。
+## 解題方法
+
+1. 呼叫 `Fal1out()`，把自己設成 owner（不需要附 ETH）：
+
+   ```js
+   await contract.Fal1out()
+   ```
+
+2. 確認 owner 已經是自己：
+
+   ```js
+   (await contract.owner()) === player
+   // true
+   ```
+
+3. （選擇性）把合約裡的 ETH 領走：
+
+   ```js
+   await contract.collectAllocations()
+   ```
+
+4. 回到關卡頁面按 **Submit instance**，完成本關。
