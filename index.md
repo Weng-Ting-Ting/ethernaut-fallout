@@ -100,15 +100,9 @@ constructor() public payable {
     owner = msg.sender;
     allocations[owner] = msg.value;
 }
-解題思路
+## 解題思路
 
-這關的目標是成為 owner，因此先找出合約中會修改 owner 的地方。整份合約只有 Fal1out() 有寫入 owner = msg.sender，onlyOwner 只是讀取 owner 進行比對，不會改變它的值。
-
-Fal1out() 上方的註解標示為 /* constructor */，但比對名稱後可以發現，合約名稱是 Fallout，函式名稱是 Fal1out，第四個字元是數字 1 而不是字母 l。兩者名稱不同，因此這個函式不是建構子，而是一般函式。此外，合約版本為 ^0.6.0，這個版本的建構子必須使用 constructor 關鍵字宣告，也可以確認 Fal1out() 不會被當成建構子。
-
-接著檢查這個函式的存取限制。Fal1out() 的可見性是 public，而且沒有套用 onlyOwner 等修飾子，代表任何地址都可以在部署後呼叫它。
-
-綜合以上，只要由自己的地址呼叫 Fal1out()，msg.sender 就會被寫入 owner，達成本關目標。
+這關的目標是成為 owner，因此先找出合約中會修改 `owner` 的地方。整份合約只有 `Fal1out()` 有寫入 `owner = msg.sender`，`onlyOwner` 只是讀取 `owner` 進行比對，不會改變它的值。`Fal1out()` 上方的註解標示為 `/* constructor */`，但比對名稱後可以發現，合約名稱是 `Fallout`，函式名稱是 `Fal1out`，第四個字元是數字 `1` 而不是字母 `l`，因此這個函式不是建構子，而是一般函式；加上合約版本為 `^0.6.0`，這個版本的建構子必須使用 `constructor` 關鍵字宣告，也可以確認 `Fal1out()` 不會被當成建構子。接著檢查它的存取限制，`Fal1out()` 的可見性是 `public`，而且沒有套用 `onlyOwner` 等修飾子，代表任何地址都可以在部署後呼叫它。綜合以上，只要由自己的地址呼叫 `Fal1out()`，`msg.sender` 就會被寫入 `owner`，達成本關目標。
 
 ## 解題方法
 
